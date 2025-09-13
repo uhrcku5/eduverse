@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduVerse - One App for Smarter, Greener Schools</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            border-radius: 10px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #0B3D91;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logout-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: #c82333;
+            transform: translateY(-1px);
+        }
+
+        /* Navigation */
+        .nav-tabs {
+            display: flex;
+            background: white;
+            border-radius: 10px;
+            padding: 5px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-tab {
+            flex: 1;
+            padding: 12px 20px;
+            background: none;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-tab.active {
+            background: #0B3D91;
+            color: white;
+        }
+
+        .nav-tab:hover:not(.active) {
+            background: #f8f9fa;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .card h3 {
+            color: #0B3D91;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        /* Grid layouts */
+        .grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: #0B3D91;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #083074;
+            transform: translateY(-1px);
+        }
+
+        .btn-success {
+            background: #0FA958;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #0d8f4f;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: #555;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #0B3D91;
+        }
+
+        /* Landing page */
+        .landing {
+            text-align: center;
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-top: 50px;
+        }
+
+        .landing h1 {
+            font-size: 48px;
+            color: #0B3D91;
+            margin-bottom: 10px;
+        }
+
+        .landing p {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .login-form {
+            max-width: 400px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        /* Chat interface */
+        .chat-container {
+            height: 400px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            background: #f8f9fa;
+        }
+
+        .chat-message {
+            margin-bottom: 10px;
+            padding: 10px;
+            border-radius: 8px;
+            max-width: 80%;
+        }
+
+        .chat-message.user {
+            background: #0B3D91;
+            color: white;
+            margin-left: auto;
+        }
+
+        .chat-message.bot {
+            background: white;
+            border: 1px solid #dee2e6;
+        }
+
+        .chat-input-container {
+            padding: 15px;
+            border-top: 1px solid #dee2e6;
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input {
+            flex: 1;
+        }
+
+        /* Stats cards */
+        .stats-card {
+            background: linear-gradient(135deg, #0FA958, #0d8f4f);
+            color: white;
+            text-align: center;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(15, 169, 88, 0.3);
+        }
+
+        .stats-number {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .stats-label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* File upload */
+        .upload-area {
+            border: 3px dashed #0B3D91;
+            border-radius: 12px;
+            padding: 40px;
+            text-align: center;
+            background: #f8f9fa;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .upload-area:hover {
+            background: #e9ecef;
+            border-color: #083074;
+        }
+
+        .upload-area.dragover {
+            background: #e3f2fd;
+            border-color: #0B3D91;
+        }
+
+        /* Leaderboard */
+        .leaderboard-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .leaderboard-rank {
+            background: #0B3D91;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+
+        .leaderboard-rank.first {
+            background: #ffd700;
+            color: #333;
+        }
+
+        .leaderboard-rank.second {
+            background: #c0c0c0;
+            color: #333;
+        }
+
+        .leaderboard-rank.third {
+            background: #cd7f32;
+            color: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .grid-3, .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .nav-tabs {
+                flex-direction: column;
+            }
+            
+            .landing h1 {
+                font-size: 32px;
+            }
+        }
+
+        /* Hide/show sections */
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .progress-bar {
+            background: #e9ecef;
+            height: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-fill {
+            background: #0FA958;
+            height: 100%;
+            transition: width 0.3s ease;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            border: 1px solid #bee5eb;
+            color: #0c5460;
+        }
+    </style>
+</head>
+<body>
+    <!-- Landing/Login Section -->
+    <section id="landing" class="section active">
+        <div class="container">
+            <div class="landing">
+                <h1>🎓 EduVerse</h1>
+                <p>One App for Smarter, Greener Schools</p>
+                
+                <div class="login-form">
+                    <div class="form-group">
+                        <label class="form-label">Username</label>
+                        <input type="text" id="username" class="form-input" placeholder="Enter username">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" id="password" class="form-input" placeholder="Enter password">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Role</label>
+                        <select id="role" class="form-input">
+                            <option value="student">Student</option>
+                            <option value="teacher">Teacher</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </div>
+                    
+                    <button onclick="login()" class="btn btn-primary" style="width: 100%; margin-bottom: 15px;">Login</button>
+                    
+                    <div class="alert alert-info">
+                        <strong>Demo Accounts:</strong><br>
+                        Student: student1 / pass123<br>
+                        Teacher: teacher1 / pass123<br>
+                        Admin: admin1 / pass123
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main App Section -->
+    <section id="app" class="section">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-content">
+                <div class="logo">🎓 EduVerse</div>
+                <div class="user-info">
+                    <span id="currentUser">Welcome!</span>
+                    <button class="logout-btn" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <!-- Navigation Tabs -->
+            <div class="nav-tabs" id="navTabs">
+                <!-- Tabs will be dynamically generated based on role -->
+            </div>
+
+            <!-- Dashboard Content -->
+            <div id="content">
+                <!-- Content will be dynamically loaded based on selected tab -->
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Mock Data and State
+        let currentUser = null;
+        let currentTab = '';
+
+        // Initialize demo data
+        function initializeData() {
+            if (!localStorage.getItem('users')) {
+                const users = [
+                    { id: 1, username: 'student1', password: 'pass123', role: 'student', name: 'Alice Johnson', ecoPoints: 150, class: 'Grade 10A' },
+                    { id: 2, username: 'student2', password: 'pass123', role: 'student', name: 'Bob Smith', ecoPoints: 120, class: 'Grade 10A' },
+                    { id: 3, username: 'teacher1', password: 'pass123', role: 'teacher', name: 'Dr. Sarah Wilson', subjects: ['Math', 'Science'] },
+                    { id: 4, username: 'admin1', password: 'pass123', role: 'admin', name: 'John Administrator' }
+                ];
+                localStorage.setItem('users', JSON.stringify(users));
+            }
+
+            if (!localStorage.getItem('sessions')) {
+                const sessions = [
+                    { id: 1, title: 'Advanced Mathematics', teacher: 'Dr. Sarah Wilson', videoUrl: 'dQw4w9WgXcQ', date: '2024-01-15', duration: '45 mins' },
+                    { id: 2, title: 'Environmental Science', teacher: 'Dr. Sarah Wilson', videoUrl: 'dQw4w9WgXcQ', date: '2024-01-16', duration: '50 mins' },
+                    { id: 3, title: 'Green Chemistry', teacher: 'Dr. Sarah Wilson', videoUrl: 'dQw4w9WgXcQ', date: '2024-01-17', duration: '40 mins' }
+                ];
+                localStorage.setItem('sessions', JSON.stringify(sessions));
+            }
+
+            if (!localStorage.getItem('homeworks')) {
+                const homeworks = [
+                    { id: 1, studentId: 1, fileName: 'math_homework.pdf', feedback: 'Excellent work! Great understanding of concepts.', score: 92, date: '2024-01-10' },
+                    { id: 2, studentId: 2, fileName: 'science_project.pdf', feedback: 'Good effort, but needs more detailed explanations.', score: 78, date: '2024-01-12' }
+                ];
+                localStorage.setItem('homeworks', JSON.stringify(homeworks));
+            }
+
+            if (!localStorage.getItem('ecoChallenges')) {
+                const ecoChallenges = [
+                    { id: 1, title: 'Paper Saving Challenge', description: 'Use digital notes for one week', points: 25, participants: [1, 2] },
+                    { id: 2, title: 'Energy Conservation', description: 'Turn off lights when leaving classroom', points: 30, participants: [1] },
+                    { id: 3, title: 'Recycle Week', description: 'Properly sort waste for recycling', points: 20, participants: [] }
+                ];
+                localStorage.setItem('ecoChallenges', JSON.stringify(ecoChallenges));
+            }
+        }
+
+        // Authentication
+        function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const role = document.getElementById('role').value;
+
+            const users = JSON.parse(localStorage.getItem('users'));
+            const user = users.find(u => u.username === username && u.password === password && u.role === role);
+
+            if (user) {
+                currentUser = user;
+                document.getElementById('currentUser').textContent = `Welcome, ${user.name}!`;
+                showApp();
+                initializeDashboard();
+            } else {
+                alert('Invalid credentials! Please check username, password, and role.');
+            }
+        }
+
+        function logout() {
+            currentUser = null;
+            document.getElementById('landing').classList.add('active');
+            document.getElementById('app').classList.remove('active');
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+        }
+
+        function showApp() {
+            document.getElementById('landing').classList.remove('active');
+            document.getElementById('app').classList.add('active');
+        }
+
+        // Dashboard Initialization
+        function initializeDashboard() {
+            const navTabs = document.getElementById('navTabs');
+            const content = document.getElementById('content');
+
+            let tabs = [];
+            switch(currentUser.role) {
+                case 'student':
+                    tabs = [
+                        { id: 'overview', label: '📊 Overview' },
+                        { id: 'sessions', label: '📹 Sessions' },
+                        { id: 'tutor', label: '🤖 AI Tutor' },
+                        { id: 'homework', label: '📝 Homework' },
+                        { id: 'ecolearn', label: '🌱 EcoLearn' },
+                        { id: 'profile', label: '👤 Profile' }
+                    ];
+                    break;
+                case 'teacher':
+                    tabs = [
+                        { id: 'overview', label: '📊 Overview' },
+                        { id: 'sessions', label: '📹 Manage Sessions' },
+                        { id: 'homework', label: '📝 Review Homework' },
+                        { id: 'challenges', label: '🌱 Eco Challenges' },
+                        { id: 'profile', label: '👤 Profile' }
+                    ];
+                    break;
+                case 'admin':
+                    tabs = [
+                        { id: 'overview', label: '📊 Dashboard' },
+                        { id: 'users', label: '👥 Manage Users' },
+                        { id: 'analytics', label: '📈 Analytics' },
+                        { id: 'profile', label: '👤 Profile' }
+                    ];
+                    break;
+            }
+
+            // Generate nav tabs
+            navTabs.innerHTML = tabs.map(tab => 
+                `<button class="nav-tab ${tab.id === 'overview' ? 'active' : ''}" onclick="switchTab('${tab.id}')">${tab.label}</button>`
+            ).join('');
+
+            currentTab = 'overview';
+            switchTab('overview');
+        }
+
+        // Tab Switching
+        function switchTab(tabId) {
+            // Update active tab
+            document.querySelectorAll('.nav-tab').forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+            currentTab = tabId;
+
+            const content = document.getElementById('content');
+            
+            switch(currentUser.role) {
+                case 'student':
+                    content.innerHTML = getStudentContent(tabId);
+                    break;
+                case 'teacher':
+                    content.innerHTML = getTeacherContent(tabId);
+                    break;
+                case 'admin':
+                    content.innerHTML = getAdminContent(tabId);
+                    break;
+            }
+
+            // Initialize tab-specific functionality
+            initializeTabFunctionality(tabId);
+        }
+
+        // Student Content
+        function getStudentContent(tabId) {
+            switch(tabId) {
+                case 'overview':
+                    return `
+                        <div class="grid grid-3">
+                            <div class="stats-card">
+                                <div class="stats-number">${currentUser.ecoPoints}</div>
+                                <div class="stats-label">Eco Points</div>
+                            </div>
+                            <div class="stats-card">
+                                <div class="stats-number">8</div>
+                                <div class="stats-label">Sessions Attended</div>
+                            </div>
+                            <div class="stats-card">
+                                <div class="stats-number">12</div>
+                                <div class="stats-label">Homework Submitted</div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <h3>📚 Recent Activities</h3>
+                            <div class="alert alert-success">✅ Completed "Energy Conservation" challenge (+30 points)</div>
+                            <div class="alert alert-info">📹 New session available: "Advanced Mathematics"</div>
+                            <div class="alert alert-info">📝 Homework due tomorrow: "Science Project"</div>
+                        </div>
+                    `;
+
+                case 'sessions':
+                    const sessions = JSON.parse(localStorage.getItem('sessions'));
+                    return `
+                        <div class="card">
+                            <h3>📹 Available Sessions</h3>
+                            <div class="grid grid-2">
+                                ${sessions.map(session => `
+                                    <div class="card">
+                                        <h4>${session.title}</h4>
+                                        <p><strong>Teacher:</strong> ${session.teacher}</p>
+                                        <p><strong>Duration:</strong> ${session.duration}</p>
+                                        <p><strong>Date:</strong> ${session.date}</p>
+                                        <button class="btn btn-primary" onclick="watchSession('${session.videoUrl}')">Watch Session</button>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                        <div id="videoPlayer" style="display: none;" class="card">
+                            <h3>📹 Video Player</h3>
+                            <div id="videoFrame"></div>
+                        </div>
+                    `;
+
+                case 'tutor':
+                    return `
+                        <div class="card">
+                            <h3>🤖 AI Tutor - Ask Me Anything!</h3>
+                            <div class="chat-container" id="chatContainer">
+                                <div class="chat-messages" id="chatMessages">
+                                    <div class="chat-message bot">
+                                        Hello! I'm your AI tutor. Ask me any academic question and I'll help you learn! 📚
+                                    </div>
+                                </div>
+                                <div class="chat-input-container">
+                                    <input type="text" class="form-input chat-input" id="chatInput" placeholder="Ask a question..." onkeypress="if(event.key==='Enter') sendMessage()">
+                                    <button class="btn btn-primary" onclick="sendMessage()">Send</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+
+                case 'homework':
+                    return `
+                        <div class="grid grid-2">
+                            <div class="card">
+                                <h3>📤 Upload Homework</h3>
+                                <div class="upload-area" id="uploadArea" onclick="document.getElementById('fileInput').click()">
+                                    <div style="font-size: 48px; margin-bottom: 15px;">📁</div>
+                                    <p><strong>Click to upload or drag & drop</strong></p>
+                                    <p>Supported: PDF, DOC, JPG, PNG</p>
+                                </div>
+                                <input type="file" id="fileInput" style="display: none;" onchange="uploadHomework()" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png">
+                                <div id="uploadResult" style="margin-top: 20px;"></div>
+                            </div>
+                            <div class="card">
+                                <h3>📋 Previous Submissions</h3>
+                                <div id="homeworkHistory">
+                                    ${getHomeworkHistory()}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+
+                case 'ecolearn':
+                    return `
+                        <div class="grid grid-2">
+                            <div class="card">
+                                <h3>🏆 Leaderboard</h3>
+                                <div id="leaderboard">
+                                    ${getLeaderboard()}
+                                </div>
+                            </div>
+                            <div class="card">
+                                <h3>🌱 Eco Challenges</h3>
+                                <div id="ecoChallenges">
+                                    ${getEcoChallenges()}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+
+                case 'profile':
+                    return `
+                        <div class="card">
+                            <h3>👤 My Profile</h3>
+                            <div class="grid grid-2">
+                                <div>
+                                    <p><strong>Name:</strong> ${currentUser.name}</p>
+                                    <p><strong>Class:</strong> ${currentUser.class}</p>
+                                    <p><strong>Role:</strong> Student</p>
+                                    <p><strong>Eco Points:</strong> ${currentUser.ecoPoints}</p>
+                                </div>
+                                <div>
+                                    <div class="stats-card">
+                                        <div class="stats-number">${currentUser.ecoPoints}</div>
+                                        <div class="stats-label">Total Eco Points</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+            }
+        }
+
+        // Teacher Content
+        function getTeacherContent(tabId) {
+            switch(tabId) {
+                case 'overview':
+                    return `
+                        <div class="grid grid-3">
+                            <div class="stats-card">
+                                <div class="stats-number">3</div>
+                                <div class="stats-label">Active Sessions</div>
+                            </div>
+                            <div class="stats-card">
+                                <div class="stats-number">45</div>
+                                <div class="stats-label">Students</div>
+                            </div>
+                            <div class="stats-card">
+                                <div class="stats-number">12</div>
+                                <div class="stats-label">Pending Reviews</div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <h3>📋 Today's Tasks</h3>
+                            <div class="alert alert-info">📹 Schedule: "Advanced Calculus" session at 2:00 PM</div>
+                            <div class="alert alert-info">📝 Review 5 pending homework submissions</div>
+                            <div class="alert alert-success">✅ Created new eco challenge: "Digital Notes Week"</div>
+                        </div>
+                    `;
+
+                case 'sessions':
+                    return `
+                        <div class="card">
+                            <h3>➕ Add New Session</h3>
+                            <div class="form-group">
+                                <label class="form-label">Session Title</label>
+                                <input type="text" id="sessionTitle" class="form-input" placeholder="Enter session title">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">YouTube Video ID</label>
+                                <input type="text" id="sessionVideo" class="form-input" placeholder="e.g., dQw4w9WgXcQ">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Duration</label>
+                                <input type="text" id="sessionDuration" class="form-input" placeholder="e.g., 45 mins">
+                            </div>
+                            <button class="btn btn-success" onclick="addSession()">Add Session</button>
+                        </div>
+                        <div class="card">
+                            <h3>📹 Existing Sessions</h3>
+                            <div id="teacherSessions">
+                                ${getTeacherSessions()}
+                            </div>
+                        </div>
+                    `;
+
+                case 'homework':
+                    return `
+                        <div class="card">
+                            <h3>📝 Homework Submissions to Review</h3>
+                            <div id="homeworkReviews">
+                                ${getHomeworkForReview()}
+                            </div>
+                        </div>
+                    `;
+
+                case 'challenges':
+                    return `
+                        <div class="card">
+                            <h3>➕ Create Eco Challenge</h3>
+                            <div class="form-group">
+                                <label class="form-label">Challenge Title</label>
+                                <input type="text" id="challengeTitle" class="form-input" placeholder="Enter challenge title">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Description</label>
+                                <textarea id="challengeDesc" class="form-input" placeholder="Describe the challenge"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Points Reward</label>
+                                <input type="number" id="challengePoints" class="form-input" placeholder="Points to award">
+                            </div>
+                            <button class="btn btn-success" onclick="createChallenge()">Create Challenge</button>
+                        </div>
+                        <div class="card">
+                            <h3>🌱 Active Challenges</h3>
+                            <div id="activeChallenges">
+                                ${getActiveChallenges()}
+                            </div>
+                        </div>
+                    `;
+
+                case 'profile':
+                    return `
+                        <div class="card">
+                            <h3>👤 Teacher Profile</h3>
+                            <p><strong>Name:</strong> ${currentUser.name}</p>
+                            <p><strong>Subjects:</strong> ${currentUser.subjects?.join(', ')}</p>
+                            <p><strong>Role:</strong> Teacher</p>
+                        </div>
+                    `;
+            }
+        }
+
+        // Admin Content
+        function getAdminContent(tabId) {
+            switch(tabId) {
+                case 'overview':
+                    const users = JSON.parse(localStorage.getItem('users'));
+                    const students = users.filter(u => u.role === 'student');
+                    const teachers = users.filter(u => u.role === 'teacher');
+                    
+                    return `
+                        <div class="grid grid-3">
+                            <div class="stats-card">
+                                <div class="stats-number">${students.length}</div>
+                                <div class="stats-label">Total Students</div>
+                            </div>
+                            <div class="stats-card">
+                                <div class="stats-number">${teachers.length}</div>
+                                <div class="stats-label">Total Teachers</div>
+                            </div>
+                            <div class="stats-card">
+                                <div class="stats-number">${students.reduce((sum, s) => sum + s.ecoPoints, 0)}</div>
+                                <div class="stats-label">Total Eco Points</div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <h3>📊 System Overview</h3>
+                            <div class="alert alert-success">✅ System running smoothly</div>
+                            <div class="alert alert-info">📈 Student engagement up 25% this week</div>
+                            <div class="alert alert-info">🌱 3 new eco challenges created</div>
+                        </div>
+                    `;
+
+                case 'users':
+                    return `
+                        <div class="card">
+                            <h3>➕ Add New User</h3>
+                            <div class="grid grid-2">
+                                <div>
+                                    <div class="form-group">
+                                        <label class="form-label">Full Name</label>
+                                        <input type="text" id="newUserName" class="form-input" placeholder="Enter full name">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Username</label>
+                                        <input type="text" id="newUsername" class="form-input" placeholder="Enter username">
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="form-group">
+                                        <label class="form-label">Role</label>
+                                        <select id="newUserRole" class="form-input">
+                                            <option value="student">Student</option>
+                                            <option value="teacher">Teacher</option>
+                                            <option value="admin">Admin</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Password</label>
+                                        <input type="password" id="newUserPassword" class="form-input" placeholder="Enter password">
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="btn btn-success" onclick="addUser()">Add User</button>
+                        </div>
+                        <div class="card">
+                            <h3>👥 Existing Users</h3>
+                            <div id="usersList">
+                                ${getUsersList()}
+                            </div>
+                        </div>
+                    `;
+
+                case 'analytics':
+                    return `
+                        <div class="grid grid-2">
+                            <div class="card">
+                                <h3>📈 Student Performance</h3>
+                                <div>Average Score: 85%</div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 85%;"></div>
+                                </div>
+                                <div>Homework Completion: 92%</div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 92%;"></div>
+                                </div>
+                                <div>Session Attendance: 88%</div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 88%;"></div>
+                                </div>
+                            </div>
+                            <div class="card">
+                                <h3>🌱 Eco Impact</h3>
+                                <div>Total Eco Points: ${JSON.parse(localStorage.getItem('users')).filter(u => u.role === 'student').reduce((sum, s) => sum + s.ecoPoints, 0)}</div>
+                                <div>Active Challenges: 3</div>
+                                <div>Participants This Week: 15</div>
+                                <div class="alert alert-success" style="margin-top: 15px;">
+                                    🎉 Great progress on sustainability goals!
+                                </div>
+                            </div>
+                        </div>
+                    `;
+
+                case 'profile':
+                    return `
+                        <div class="card">
+                            <h3>👤 Admin Profile</h3>
+                            <p><strong>Name:</strong> ${currentUser.name}</p>
+                            <p><strong>Role:</strong> System Administrator</p>
+                            <p><strong>Access Level:</strong> Full Access</p>
+                        </div>
+                    `;
+            }
+        }
+
+        // Helper Functions
+        function getHomeworkHistory() {
+            const homeworks = JSON.parse(localStorage.getItem('homeworks'));
+            const userHomeworks = homeworks.filter(h => h.studentId === currentUser.id);
+            
+            return userHomeworks.map(hw => `
+                <div class="leaderboard-item">
+                    <div>
+                        <strong>${hw.fileName}</strong>
+                        <div style="font-size: 12px; color: #666;">${hw.date}</div>
+                    </div>
+                    <div>
+                        <div style="color: #0FA958; font-weight: bold;">Score: ${hw.score}%</div>
+                        <div style="font-size: 12px;">${hw.feedback}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function getLeaderboard() {
+            const users = JSON.parse(localStorage.getItem('users'));
+            const students = users.filter(u => u.role === 'student').sort((a, b) => b.ecoPoints - a.ecoPoints);
+            
+            return students.map((student, index) => `
+                <div class="leaderboard-item">
+                    <div style="display: flex; align-items: center;">
+                        <div class="leaderboard-rank ${index === 0 ? 'first' : index === 1 ? 'second' : index === 2 ? 'third' : ''}">${index + 1}</div>
+                        <div>${student.name}</div>
+                    </div>
+                    <div style="color: #0FA958; font-weight: bold;">${student.ecoPoints} pts</div>
+                </div>
+            `).join('');
+        }
+
+        function getEcoChallenges() {
+            const challenges = JSON.parse(localStorage.getItem('ecoChallenges'));
+            
+            return challenges.map(challenge => {
+                const hasJoined = challenge.participants.includes(currentUser.id);
+                return `
+                    <div class="card" style="margin-bottom: 10px;">
+                        <h4>${challenge.title}</h4>
+                        <p>${challenge.description}</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
+                            <span style="color: #0FA958; font-weight: bold;">+${challenge.points} points</span>
+                            ${hasJoined ? 
+                                '<span style="color: #0FA958;">✅ Joined</span>' : 
+                                `<button class="btn btn-success" onclick="joinChallenge(${challenge.id})">Join Challenge</button>`
+                            }
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function getTeacherSessions() {
+            const sessions = JSON.parse(localStorage.getItem('sessions'));
+            return sessions.map(session => `
+                <div class="leaderboard-item">
+                    <div>
+                        <strong>${session.title}</strong>
+                        <div style="font-size: 12px; color: #666;">${session.date} • ${session.duration}</div>
+                    </div>
+                    <div>
+                        <button class="btn btn-secondary" onclick="editSession(${session.id})">Edit</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function getHomeworkForReview() {
+            const homeworks = JSON.parse(localStorage.getItem('homeworks'));
+            const users = JSON.parse(localStorage.getItem('users'));
+            
+            return homeworks.map(hw => {
+                const student = users.find(u => u.id === hw.studentId);
+                return `
+                    <div class="leaderboard-item">
+                        <div>
+                            <strong>${hw.fileName}</strong>
+                            <div style="font-size: 12px; color: #666;">Student: ${student?.name} • ${hw.date}</div>
+                        </div>
+                        <div>
+                            <button class="btn btn-primary" onclick="reviewHomework(${hw.id})">Review</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function getActiveChallenges() {
+            const challenges = JSON.parse(localStorage.getItem('ecoChallenges'));
+            return challenges.map(challenge => `
+                <div class="leaderboard-item">
+                    <div>
+                        <strong>${challenge.title}</strong>
+                        <div style="font-size: 12px; color: #666;">${challenge.participants.length} participants</div>
+                    </div>
+                    <div style="color: #0FA958; font-weight: bold;">+${challenge.points} pts</div>
+                </div>
+            `).join('');
+        }
+
+        function getUsersList() {
+            const users = JSON.parse(localStorage.getItem('users'));
+            return users.map(user => `
+                <div class="leaderboard-item">
+                    <div>
+                        <strong>${user.name}</strong>
+                        <div style="font-size: 12px; color: #666;">@${user.username} • ${user.role}</div>
+                    </div>
+                    <div>
+                        <button class="btn btn-secondary" onclick="editUser(${user.id})">Edit</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Functionality Functions
+        function watchSession(videoId) {
+            const videoPlayer = document.getElementById('videoPlayer');
+            const videoFrame = document.getElementById('videoFrame');
+            
+            videoFrame.innerHTML = `
+                <iframe width="100%" height="400" 
+                    src="https://www.youtube.com/embed/${videoId}" 
+                    frameborder="0" 
+                    allowfullscreen>
+                </iframe>
+            `;
+            
+            videoPlayer.style.display = 'block';
+            videoPlayer.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const messages = document.getElementById('chatMessages');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            // Add user message
+            messages.innerHTML += `
+                <div class="chat-message user">${message}</div>
+            `;
+            
+            // Clear input
+            input.value = '';
+            
+            // Simulate AI response
+            setTimeout(() => {
+                const responses = [
+                    "That's a great question! Let me explain it step by step...",
+                    "I can help you with that. Here's what you need to know:",
+                    "Based on your question, I think you should focus on these key concepts:",
+                    "Let me break this down for you in a simpler way:",
+                    "That's an interesting problem! Here's how to approach it:",
+                    "I understand your confusion. Let me clarify this topic:",
+                ];
+                
+                const response = responses[Math.floor(Math.random() * responses.length)];
+                messages.innerHTML += `
+                    <div class="chat-message bot">${response}</div>
+                `;
+                
+                messages.scrollTop = messages.scrollHeight;
+            }, 1000);
+            
+            messages.scrollTop = messages.scrollHeight;
+        }
+
+        function uploadHomework() {
+            const fileInput = document.getElementById('fileInput');
+            const uploadResult = document.getElementById('uploadResult');
+            
+            if (fileInput.files.length > 0) {
+                const file = fileInput.files[0];
+                const score = Math.floor(Math.random() * 30) + 70; // Random score 70-100
+                
+                uploadResult.innerHTML = `
+                    <div class="alert alert-success">
+                        <strong>✅ Upload Successful!</strong><br>
+                        <strong>File:</strong> ${file.name}<br>
+                        <strong>AI Feedback:</strong> Score: ${score}%<br>
+                        <strong>Comments:</strong> ${score > 90 ? 'Excellent work!' : score > 80 ? 'Good effort, minor improvements needed.' : 'Needs more attention to detail.'}
+                    </div>
+                `;
+                
+                // Save to localStorage
+                const homeworks = JSON.parse(localStorage.getItem('homeworks'));
+                const newHomework = {
+                    id: homeworks.length + 1,
+                    studentId: currentUser.id,
+                    fileName: file.name,
+                    feedback: score > 90 ? 'Excellent work!' : score > 80 ? 'Good effort, minor improvements needed.' : 'Needs more attention to detail.',
+                    score: score,
+                    date: new Date().toISOString().split('T')[0]
+                };
+                homeworks.push(newHomework);
+                localStorage.setItem('homeworks', JSON.stringify(homeworks));
+            }
+        }
+
+        function joinChallenge(challengeId) {
+            const challenges = JSON.parse(localStorage.getItem('ecoChallenges'));
+            const users = JSON.parse(localStorage.getItem('users'));
+            
+            const challenge = challenges.find(c => c.id === challengeId);
+            const userIndex = users.findIndex(u => u.id === currentUser.id);
+            
+            if (challenge && userIndex !== -1) {
+                // Add user to challenge participants
+                challenge.participants.push(currentUser.id);
+                
+                // Add points to user
+                users[userIndex].ecoPoints += challenge.points;
+                currentUser.ecoPoints += challenge.points;
+                
+                // Save changes
+                localStorage.setItem('ecoChallenges', JSON.stringify(challenges));
+                localStorage.setItem('users', JSON.stringify(users));
+                
+                // Refresh the content
+                switchTab('ecolearn');
+                
+                alert(`🎉 Congratulations! You joined "${challenge.title}" and earned ${challenge.points} eco points!`);
+            }
+        }
+
+        function addSession() {
+            const title = document.getElementById('sessionTitle').value;
+            const videoId = document.getElementById('sessionVideo').value;
+            const duration = document.getElementById('sessionDuration').value;
+            
+            if (title && videoId && duration) {
+                const sessions = JSON.parse(localStorage.getItem('sessions'));
+                const newSession = {
+                    id: sessions.length + 1,
+                    title: title,
+                    teacher: currentUser.name,
+                    videoUrl: videoId,
+                    date: new Date().toISOString().split('T')[0],
+                    duration: duration
+                };
+                
+                sessions.push(newSession);
+                localStorage.setItem('sessions', JSON.stringify(sessions));
+                
+                // Clear form
+                document.getElementById('sessionTitle').value = '';
+                document.getElementById('sessionVideo').value = '';
+                document.getElementById('sessionDuration').value = '';
+                
+                // Refresh content
+                switchTab('sessions');
+                alert('✅ Session added successfully!');
+            } else {
+                alert('Please fill all fields');
+            }
+        }
+
+        function createChallenge() {
+            const title = document.getElementById('challengeTitle').value;
+            const description = document.getElementById('challengeDesc').value;
+            const points = parseInt(document.getElementById('challengePoints').value);
+            
+            if (title && description && points) {
+                const challenges = JSON.parse(localStorage.getItem('ecoChallenges'));
+                const newChallenge = {
+                    id: challenges.length + 1,
+                    title: title,
+                    description: description,
+                    points: points,
+                    participants: []
+                };
+                
+                challenges.push(newChallenge);
+                localStorage.setItem('ecoChallenges', JSON.stringify(challenges));
+                
+                // Clear form
+                document.getElementById('challengeTitle').value = '';
+                document.getElementById('challengeDesc').value = '';
+                document.getElementById('challengePoints').value = '';
+                
+                // Refresh content
+                switchTab('challenges');
+                alert('✅ Challenge created successfully!');
+            } else {
+                alert('Please fill all fields');
+            }
+        }
+
+        function addUser() {
+            const name = document.getElementById('newUserName').value;
+            const username = document.getElementById('newUsername').value;
+            const role = document.getElementById('newUserRole').value;
+            const password = document.getElementById('newUserPassword').value;
+            
+            if (name && username && password) {
+                const users = JSON.parse(localStorage.getItem('users'));
+                
+                // Check if username exists
+                if (users.find(u => u.username === username)) {
+                    alert('Username already exists!');
+                    return;
+                }
+                
+                const newUser = {
+                    id: users.length + 1,
+                    username: username,
+                    password: password,
+                    role: role,
+                    name: name,
+                    ecoPoints: role === 'student' ? 0 : undefined,
+                    class: role === 'student' ? 'Grade 10A' : undefined,
+                    subjects: role === 'teacher' ? ['General'] : undefined
+                };
+                
+                users.push(newUser);
+                localStorage.setItem('users', JSON.stringify(users));
+                
+                // Clear form
+                document.getElementById('newUserName').value = '';
+                document.getElementById('newUsername').value = '';
+                document.getElementById('newUserPassword').value = '';
+                
+                // Refresh content
+                switchTab('users');
+                alert('✅ User added successfully!');
+            } else {
+                alert('Please fill all required fields');
+            }
+        }
+
+        function initializeTabFunctionality(tabId) {
+            // Initialize drag and drop for file upload
+            if (tabId === 'homework' && currentUser.role === 'student') {
+                const uploadArea = document.getElementById('uploadArea');
+                if (uploadArea) {
+                    ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                        uploadArea.addEventListener(eventName, preventDefaults, false);
+                    });
+
+                    ['dragenter', 'dragover'].forEach(eventName => {
+                        uploadArea.addEventListener(eventName, () => uploadArea.classList.add('dragover'), false);
+                    });
+
+                    ['dragleave', 'drop'].forEach(eventName => {
+                        uploadArea.addEventListener(eventName, () => uploadArea.classList.remove('dragover'), false);
+                    });
+
+                    uploadArea.addEventListener('drop', handleDrop, false);
+                }
+            }
+        }
+
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+
+        function handleDrop(e) {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+            
+            document.getElementById('fileInput').files = files;
+            uploadHomework();
+        }
+
+        // Placeholder functions for edit operations
+        function editSession(id) { alert('Edit session functionality - Coming soon!'); }
+        function reviewHomework(id) { alert('Homework review functionality - Coming soon!'); }
+        function editUser(id) { alert('Edit user functionality - Coming soon!'); }
+
+        // Initialize the app
+        initializeData();
+    </script>
+</body>
+</html>
